@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portafolio – Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --beige: #f5f0e8;
+      --beige-light: #faf7f2;
+      --azul-profundo: #0d3b6e;
+      --azul-medio: #1a6ea8;
+      --celeste: #5bb8f5;
+      --celeste-claro: #a8d8f0;
+      --hueso: #f7f4ef;
+      --negro: #1a1a1a;
+      --gris-suave: #6b6b6b;
+      --arena: #e8dfc7;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--beige-light);
+      color: var(--negro);
+    }
+
+    /* ============================
+       PORTADA
+    ============================ */
+    .portada {
+      min-height: 100vh;
+      background: var(--beige);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 60px 20px 40px;
+    }
+
+    /* Decoraciones de biología marina */
+    .marina-deco {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.12;
+    }
+    .marina-deco svg { fill: var(--azul-medio); }
+
+    .deco-coral-tl { top: -30px; left: -20px; width: 260px; transform: rotate(-15deg); }
+    .deco-coral-br { bottom: -40px; right: -20px; width: 300px; transform: rotate(170deg); opacity: 0.1; }
+    .deco-concha-tr { top: 30px; right: 40px; width: 120px; transform: rotate(20deg); opacity: 0.14; }
+    .deco-medusa-bl { bottom: 80px; left: 20px; width: 140px; opacity: 0.1; }
+
+    /* Burbuja decorativa de fondo */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--celeste-claro), var(--azul-medio));
+      opacity: 0.07;
+    }
+    .b1 { width: 400px; height: 400px; top: -150px; right: -100px; }
+    .b2 { width: 280px; height: 280px; bottom: -80px; left: -60px; }
+    .b3 { width: 160px; height: 160px; top: 60%; left: 70%; }
+
+    /* Ola decorativa inferior */
+    .ola {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%;
+      line-height: 0;
+    }
+    .ola svg { display: block; }
+
+    /* Contenido de portada */
+    .portada-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 700px;
+    }
+
+    .etiqueta-portfolio {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--azul-medio);
+      background: rgba(91,184,245,0.15);
+      border: 1px solid rgba(26,110,168,0.25);
+      padding: 6px 20px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+
+    .titulo-grande {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 900;
+      color: var(--azul-profundo);
+      line-height: 1.05;
+      margin-bottom: 14px;
+      text-shadow: 2px 4px 12px rgba(13,59,110,0.12);
+    }
+
+    .especialidad {
+      font-family: 'Raleway', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--azul-medio);
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      position: relative;
+      display: inline-block;
+    }
+    .especialidad::before,
+    .especialidad::after {
+      content: '〜';
+      margin: 0 10px;
+      color: var(--celeste);
+      font-size: 0.9em;
+    }
+
+    .autor {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--gris-suave);
+      margin-bottom: 38px;
+    }
+    .autor span {
+      color: var(--azul-profundo);
+      font-weight: 700;
+    }
+
+    /* Divisor marino */
+    .divisor {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+    .divisor-linea {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--celeste));
+    }
+    .divisor-linea.rev {
+      background: linear-gradient(to left, transparent, var(--celeste));
+    }
+    .divisor-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--celeste);
+      opacity: 0.7;
+    }
+
+    /* Redes sociales */
+    .redes-titulo {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gris-suave);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .redes {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .red-social {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border: 1.5px solid var(--celeste-claro);
+      border-radius: 50px;
+      padding: 10px 22px;
+      text-decoration: none;
+      color: var(--azul-profundo);
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 14px rgba(26,110,168,0.1);
+    }
+    .red-social:hover {
+      background: var(--azul-profundo);
+      color: white;
+      border-color: var(--azul-profundo);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(13,59,110,0.22);
+    }
+    .red-social svg {
+      width: 18px; height: 18px;
+      fill: currentColor;
+    }
+
+    /* ============================
+       SECCIÓN DE CARDS
+    ============================ */
+    .cards-section {
+      background: var(--hueso);
+      padding: 64px 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--azul-profundo);
+      margin-bottom: 10px;
+    }
+    .section-header p {
+      color: var(--gris-suave);
+      font-size: 0.95rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .underline-deco {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(to right, var(--azul-medio), var(--celeste));
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 26px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(13,59,110,0.08);
+      border: 1px solid rgba(91,184,245,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 32px rgba(13,59,110,0.15);
+    }
+
+    .card-banner {
+      height: 10px;
+      background: linear-gradient(to right, var(--azul-profundo), var(--celeste));
+    }
+
+    .card-body {
+      padding: 26px 24px;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      background: var(--celeste-claro);
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--negro);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.87rem;
+      color: var(--gris-suave);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .btn-ver {
+      display: inline-block;
+      background: var(--azul-profundo);
+      color: white;
+      text-decoration: none;
+      padding: 9px 22px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      font-family: 'Raleway', sans-serif;
+    }
+    .btn-ver:hover {
+      background: var(--azul-medio);
+      transform: scale(1.04);
+    }
+
+    /* ============================
+       PIE DE PÁGINA
+    ============================ */
+    footer {
+      background: var(--azul-profundo);
+      color: rgba(255,255,255,0.9);
+      padding: 44px 24px 28px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--celeste-claro);
+      margin-bottom: 6px;
+    }
+
+    .footer-escuela {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .footer-especialidad {
+      font-size: 0.8rem;
+      color: var(--celeste);
+      font-weight: 600;
+      margin-bottom: 18px;
+      letter-spacing: 0.06em;
+    }
+
+    .footer-sep {
+      width: 40px;
+      height: 1px;
+      background: rgba(91,184,245,0.4);
+      margin: 16px auto;
+    }
+
+    .footer-prof {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 6px;
+    }
+    .footer-prof strong {
+      color: var(--celeste-claro);
+    }
+
+    .footer-autor {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 16px;
+    }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.35);
+      margin-top: 20px;
+    }
+
+    /* Pececitos decorativos */
+    .footer-marina {
+      font-size: 1.6rem;
+      margin: 10px 0;
+      opacity: 0.6;
+      letter-spacing: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PORTADA ==================== -->
+  <header class="portada">
+
+    <!-- Burbujas de fondo -->
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+
+    <!-- Decoraciones SVG de biología marina -->
+    <!-- Coral izquierda arriba -->
+    <div class="marina-deco deco-coral-tl">
+      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100,290 L100,200 C100,200 60,170 50,130 C40,90 70,80 80,100 C90,120 100,140 100,140 C100,140 110,120 120,100 C130,80 160,90 150,130 C140,170 100,200 100,200"/>
+        <path d="M100,200 L100,160 C100,160 70,140 65,110 C60,80 85,72 92,88 C96,96 100,108 100,108"/>
+        <path d="M100,200 L100,155 C100,155 130,138 135,108 C140,78 115,70 108,86 C104,94 100,106 100,106"/>
+        <ellipse cx="100" cy="295" rx="30" ry="8"/>
+        <circle cx="50" cy="130" r="6"/>
+        <circle cx="150" cy="130" r="6"/>
+        <circle cx="65" cy="110" r="4"/>
+        <circle cx="135" cy="108" r="4"/>
+      </svg>
+    </div>
+
+    <!-- Coral derecha abajo -->
+    <div class="marina-deco deco-coral-br">
+      <svg viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg">
+        <path d="M110,310 L110,220 C110,220 70,190 58,148 C46,106 78,94 90,116 C100,132 110,152 110,152 C110,152 120,132 130,116 C142,94 174,106 162,148 C150,190 110,220 110,220"/>
+        <path d="M110,220 L70,180 C70,180 40,170 30,145 C20,120 40,108 52,118 C62,128 70,145 70,145"/>
+        <path d="M110,220 L150,180 C150,180 180,168 190,143 C200,118 180,106 168,116 C158,126 150,143 150,143"/>
+        <circle cx="30" cy="145" r="7"/>
+        <circle cx="190" cy="143" r="7"/>
+        <circle cx="58" cy="148" r="5"/>
+        <circle cx="162" cy="148" r="5"/>
+      </svg>
+    </div>
+
+    <!-- Concha derecha arriba -->
+    <div class="marina-deco deco-concha-tr">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60,10 C80,10 105,30 105,60 C105,90 85,110 60,110 C35,110 15,90 15,60 C15,30 40,10 60,10 Z"/>
+        <path d="M60,10 L60,110" stroke="white" stroke-width="2" fill="none"/>
+        <path d="M60,10 C50,30 50,90 60,110" stroke="white" stroke-width="1.5" fill="none"/>
+        <path d="M60,10 C70,30 70,90 60,110" stroke="white" stroke-width="1.5" fill="none"/>
+        <path d="M60,10 C35,25 20,50 25,80" stroke="white" stroke-width="1" fill="none"/>
+        <path d="M60,10 C85,25 100,50 95,80" stroke="white" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- Medusa izquierda abajo -->
+    <div class="marina-deco deco-medusa-bl">
+      <svg viewBox="0 0 140 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="70" cy="55" rx="55" ry="45"/>
+        <path d="M30,95 Q25,120 20,150" stroke-width="4" fill="none" stroke="currentColor" opacity="0.8"/>
+        <path d="M45,98 Q42,125 38,155" stroke-width="3" fill="none" stroke="currentColor" opacity="0.7"/>
+        <path d="M60,100 Q58,128 55,158" stroke-width="3" fill="none" stroke="currentColor" opacity="0.7"/>
+        <path d="M75,100 Q73,128 70,158" stroke-width="3" fill="none" stroke="currentColor" opacity="0.7"/>
+        <path d="M90,98 Q88,125 85,155" stroke-width="3" fill="none" stroke="currentColor" opacity="0.7"/>
+        <path d="M105,95 Q102,120 98,150" stroke-width="4" fill="none" stroke="currentColor" opacity="0.8"/>
+        <ellipse cx="55" cy="48" rx="8" ry="10" fill="white" opacity="0.3"/>
+      </svg>
+    </div>
+
+    <!-- Ola inferior -->
+    <div class="ola">
+      <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z" fill="rgba(26,110,168,0.08)"/>
+        <path d="M0,55 C200,20 400,70 600,50 C800,30 1000,70 1200,50 C1300,40 1380,55 1440,60 L1440,80 L0,80 Z" fill="rgba(91,184,245,0.07)"/>
+      </svg>
+    </div>
+
+    <!-- Contenido central -->
+    <div class="portada-content">
+      <div class="etiqueta-portfolio">Portafolio</div>
+
+      <h1 class="titulo-grande">Cultura Digital 2</h1>
+
+      <div class="especialidad">Inteligencia Artificial</div>
+
+      <p class="autor">by <span>Perlita</span></p>
+
+      <div class="divisor">
+        <div class="divisor-linea"></div>
+        <div class="divisor-dot"></div>
+        <div class="divisor-dot"></div>
+        <div class="divisor-dot"></div>
+        <div class="divisor-linea rev"></div>
+      </div>
+
+      <p class="redes-titulo">Sígueme en redes sociales</p>
+      <div class="redes">
+        <!-- Facebook -->
+        <a href="#" class="red-social">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          Facebook
+        </a>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/perlita_tk" class="red-social">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CARDS ==================== -->
+  <section class="cards-section">
+    <div class="section-header">
+      <h2>Mis Tareas y Proyectos</h2>
+      <p>Explora cada unidad del portafolio de Cultura Digital 2</p>
+      <div class="underline-deco"></div>
+    </div>
+
+    <div class="cards-grid">
+
+      <div class="card">
+        <!-- IMAGEN: reemplaza el src con la ruta de tu imagen -->
+        <img class="card-img" src=imagenes/tim.jpg.png width= "100%"  alt="Introducción a la IA">
+        <div class="card-body">
+          <h3>El padre del internet</h3>
+          <p>Tim Bernes Lee es considerador el padre del internet, creador de la WWW</p>
+          <!-- ENLACE: reemplaza href con la URL de tu tarea -->
+          <a href="tarea1.html" class="btn-ver" target="_blank">Ver Tareas</a>
+        </div>
+      </div>
+
+      <div class="card">
+       
+        <img class="card-img" src="imagenes/lenguajes.jpg" alt="Redes Neuronales">
+        <div class="card-body">
+          <h3>Lenguaje de diseño y prpgramacion</h3>
+          <p>Existen diferentes lenguajes como cada uno con un enfoque especifico, existen lenguaje de diseño y maquetación y lenguajes de programación</p>
+          <a href="tarea2.html" class="btn-ver" target="_blank">Ver Tareas</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="imagenes/html.jpg" >
+        <div class="card-body">
+          <h3>Guia para aprender html 5</h3>
+          <p>HTML es el primer lenguaje que todo programador aprende. No necesitas experiencia previa, solo ganas de aprender. Aquí te explico todo desde cero, como si fuera la primera vez que abres una computadora para programar.</p>
+          <a href="tarea3.html" class="btn-ver" target="_blank">Ver Tareas</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="imagenes/css.jpg" >
+        <div class="card-body">
+          <h3>Guia para aprender css 3</h3>
+          <p>Si HTML es el esqueleto de una pagina web, CSS es su ropa, su color y su personalidad. Sin CSS, todas las paginas se verian iguales: texto negro sobre fondo blanco. Con CSS tu decides exactamente como se ve cada elemento de tu pagina.</p>
+          <a href="tarea4.html" class="btn-ver" target="_blank">Ver Tareas</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-banner"></div>
+        <img class="card-img" src="https://placehold.co/400x160/a8d8f0/0d3b6e?text=Imagen+5" alt="Visión por Computadora">
+        <div class="card-body">
+          <h3>Visión por Computadora</h3>
+          <p>Reconocimiento de imágenes, detección de objetos y análisis visual mediante IA avanzada.</p>
+          <a href="https://tu-enlace-aqui.com" class="btn-ver" target="_blank">Ver Tareas</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-banner"></div>
+        <img class="card-img" src="https://placehold.co/400x160/a8d8f0/0d3b6e?text=Imagen+6" alt="IA y Sociedad">
+        <div class="card-body">
+          <h3>IA y Sociedad</h3>
+          <p>Impacto ético, social y económico de la Inteligencia Artificial en la vida cotidiana.</p>
+          <a href="https://tu-enlace-aqui.com" class="btn-ver" target="_blank">Ver Tareas</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PIE DE PÁGINA ==================== -->
+  <footer>
+    <div class="footer-logo">Portafolio Digital</div>
+
+    <div class="footer-escuela">Centro de Bachillerato Tecnológico Industrial y de Servicios No. 144</div>
+    <div class="footer-especialidad">Especialidad: Inteligencia Artificial</div>
+
+    <div class="footer-sep"></div>
+
+    <div class="footer-prof">Profesor: <strong>Chirino Balcázar Jordy de Jesús</strong></div>
+
+    <div class="footer-autor">Perla Araceli Culebro Quites</div>
+
+    <div class="footer-sep"></div>
+    <div class="footer-copy">© 2025 – Cultura Digital 2 · CBTis 144</div>
+
+</body>
+</html>
